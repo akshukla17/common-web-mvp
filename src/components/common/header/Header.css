@@ -1,0 +1,32 @@
+/* Desktop logo */
+.logo-desktop {
+  height: 60px;
+  object-fit: contain;
+  margin-right: 20px;
+  border-radius: 50%;
+}
+
+/* Mobile logo */
+.logo-mobile {
+  height: 40px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+/* Nav link styles */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #90caf9; /* Light blue hover */
+}
+
+.header {
+  background-color: #1976d2; /* MUI primary */
+}

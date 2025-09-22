@@ -1,0 +1,41 @@
+:root {
+  --color-primary: #1976d2;
+  --color-secondary: #ff9800;
+  --color-text: #212121;
+  --color-text-light: #757575;
+  --color-bg: #f9f9f9;
+  --color-surface: #ffffff;
+
+  --font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
