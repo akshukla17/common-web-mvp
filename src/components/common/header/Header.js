@@ -1,3 +1,10 @@
+/**
+ * Header.js
+ * - Responsive AppBar with logo, menus
+ * - If user NOT logged in: show default avatar (redirects to /login)
+ * - If user logged in: show avatar (photo or initials) with dropdown menu
+ */
+
 import React, { useState } from "react";
 import {
   AppBar,
@@ -10,21 +17,47 @@ import {
   ListItemText,
   Avatar,
   Box,
+  Menu,
+  MenuItem,
   useMediaQuery,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../../../images/logo2.jpg";
-import topMenuItems from '../../../config/TopMenuItems';
+import topMenuItems from "../../../config/TopMenuItems";
 import "./Header.css";
+import { useAuth } from "../../../hooks/useAuth";
 
 function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
   const isMobile = useMediaQuery("(max-width:768px)");
+
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const toggleDrawer = (open) => () => {
     setDrawerOpen(open);
+  };
+
+  const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
+  const handleMenuClose = () => setAnchorEl(null);
+
+  // Avatar rendering logic
+  const getAvatarContent = () => {
+    const avatarSx = { cursor: "pointer" };
+
+    if (user?.photoURL) {
+      return <Avatar src={user.photoURL} onClick={handleMenuOpen} sx={avatarSx} />;
+    }
+    if (user?.displayName) {
+      const initials = user.displayName.slice(0, 2).toUpperCase();
+      return <Avatar onClick={handleMenuOpen} sx={avatarSx}>{initials}</Avatar>;
+    }
+
+    // Default avatar (not logged in) → redirects to /login
+    return <Avatar onClick={() => navigate("/login")} sx={avatarSx} />;
   };
 
   return (
@@ -48,7 +81,7 @@ function Header() {
               </Link>
             </Box>
 
-            <Avatar alt="User Profile" src="/static/images/avatar/1.jpg" />
+            {getAvatarContent()}
 
             {/* Drawer */}
             <Drawer
@@ -64,16 +97,19 @@ function Header() {
                   <CloseIcon />
                 </IconButton>
               </Box>
-              <List>
 
+              <List>
                 {topMenuItems.map((item) => (
-                  <ListItem button key={item.label} component={Link} to={item.path}
+                  <ListItem
+                    button
+                    key={item.label}
+                    component={Link}
+                    to={item.path}
                     onClick={toggleDrawer(false)}
                   >
                     <ListItemText primary={item.label} />
                   </ListItem>
-                ))
-                }
+                ))}
               </List>
             </Drawer>
           </>
@@ -83,27 +119,61 @@ function Header() {
             <Link to="/">
               <img src={logo} alt="Logo" className="logo-desktop" />
             </Link>
-            <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "flex-end", alignItems: "center" }}>
-              <Box sx={{ display: "flex", gap: 3 }}>
 
+            <Box
+              sx={{
+                flexGrow: 1,
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "center",
+              }}
+            >
+              <Box sx={{ display: "flex", gap: 3 }}>
                 {topMenuItems.map((item) => (
-                  <Typography key={item.label} component={Link} to={item.path}
+                  <Typography
+                    key={item.label}
+                    component={Link}
+                    to={item.path}
                     className="nav-link"
                   >
                     {item.label}
                   </Typography>
-                ))
-                }
+                ))}
               </Box>
-              <Avatar
-                alt="User Profile"
-                src="/static/images/avatar/1.jpg"
-                sx={{ ml: 3 }}
-              />
+
+              <Box sx={{ ml: 3 }}>{getAvatarContent()}</Box>
             </Box>
           </>
         )}
       </Toolbar>
+
+      {/* Avatar Dropdown Menu → only if logged in */}
+      {user && (
+        <Menu
+          anchorEl={anchorEl}
+          open={Boolean(anchorEl)}
+          onClose={handleMenuClose}
+          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+          transformOrigin={{ vertical: "top", horizontal: "right" }}
+        >
+          <MenuItem
+            component={Link}
+            to="/profile"
+            onClick={handleMenuClose}
+          >
+            Profile
+          </MenuItem>
+
+          <MenuItem
+            onClick={() => {
+              logout?.();
+              handleMenuClose();
+            }}
+          >
+            Logout
+          </MenuItem>
+        </Menu>
+      )}
     </AppBar>
   );
 }
