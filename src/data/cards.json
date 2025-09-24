@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Ganapati Buppa Morya 🐀🐀",
+    "description": "Track your expenses automatically with AI insights.",
+    "image": "/images/carousel-img/ganesha.jpg",
+    "actionText": "Upload Contribution"
+  },
+  {
+    "title": "Shubh Deepawali 👣👣",
+    "description": "Celebrate Godded Maa Lakshmi blessing.",
+    "image": "/images/carousel-img/diwali.jpg",
+    "actionText": "Details"
+  },
+  {
+    "title": "Happy New Year 😍😍",
+    "description": "Welcome 2026 with joy and happiness",
+    "image": "/images/carousel-img/new-year.jpg",
+    "actionText": "Learn More"
+  },
+  {
+    "title": "Celebration Dandia , Garba 👣",
+    "description": "Celebrate Navatri fastival with Dandia.",
+    "image": "/images/carousel-img/garba.jpg",
+    "actionText": "Details"
+  }
+]

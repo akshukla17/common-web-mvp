@@ -1,36 +1,41 @@
-import React from 'react'
+import React from "react";
+import Slider from "react-slick";
+import "./Carousel.css";
+import CarouselCard from "./CarouselCard";
+import cards from "../../../data/cards.json"; // import JSON
 
-export const Carousel = () => {
+function Carousel() {
+    const settings = {
+        dots: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 3000,
+        arrows: true,
+        responsive: [
+            { breakpoint: 1024, settings: { slidesToShow: 2 } },
+            { breakpoint: 600, settings: { slidesToShow: 1 } },
+        ],
+    };
+
     return (
-        <div>Carousel</div>
-    )
+        <div className="carousel-container">
+            <Slider {...settings}>
+                {cards.map((card, idx) => (
+                    <div key={idx} className="carousel-slide">
+                        <CarouselCard
+                            image={card.image}
+                            title={card.title}
+                            description={card.description}
+                            actionText={card.actionText}
+                        />
+                    </div>
+                ))}
+            </Slider>
+        </div>
+    );
 }
 
-// import React from 'react';
-// import { Card, CardContent, Typography } from '@mui/material';
-// import MuiCarousel from 'react-material-ui-carousel';
-// import './Carousel.css';
-
-// const Carousel = ({ items }) => {
-//     return (
-//         <div className="carousel-wrapper container">
-//             <MuiCarousel
-//                 navButtonsAlwaysVisible
-//                 autoPlay={true}
-//                 interval={3000}
-//                 animation="slide"
-//             >
-//                 {items.map((item, i) => (
-//                     <Card key={i} className="carousel-card">
-//                         <CardContent>
-//                             <Typography variant="h5">{item.title}</Typography>
-//                             <Typography variant="body2">{item.desc}</Typography>
-//                         </CardContent>
-//                     </Card>
-//                 ))}
-//             </MuiCarousel>
-//         </div>
-//     );
-// };
-
-// export default Carousel;
+export default Carousel;
