@@ -2,6 +2,160 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## ==============Project Information========================
+name: common-web-mvp
+
+A fully responsive, modular React web application built with Material UI, Firebase, React Router, and reusable components.
+It includes authentication, routing, carousel, file uploads, header/footer layouts, and Firestore-based data handling.
+
+🚀 Features Overview
+✅ UI & Layout
+
+Responsive design using Material UI
+
+Global Header with:
+
+Logo
+
+Top navigation menu
+
+User avatar (logged-in state)
+
+Burger menu for mobile
+
+Global Footer
+
+Hero section on the Home page
+
+Carousel (with dynamic cards from JSON)
+
+✅ Routing (react-router-dom v6)
+
+Public pages: Home, About, Events, Login
+
+Protected pages: Profile, Payment, Upload
+
+Automatic redirect to /login if the user accesses a secured route
+
+/login redirects to / if user is already logged in
+
+✅ Authentication (Firebase Google Auth)
+
+Google Sign-In
+
+Avatar updates dynamically:
+
+Shows profile picture if available
+
+Otherwise shows initials
+
+Dropdown menu with:
+
+Profile
+
+Logout
+
+User session persisted via sessionStorage
+
+Auto redirect after login
+
+✅ Firebase Integration
+
+Firebase SDK v10+
+
+Features included:
+
+✅ Authentication (Google)
+
+✅ Firestore (document-based data store)
+
+✅ Firebase Storage (file/image upload)
+
+Configurable via .env file
+
+✅ Carousel
+
+Implemented with react-slick
+
+Auto sliding + dots + arrows
+
+Responsive:
+
+Desktop → 3 cards
+
+Tablet → 2 cards
+
+Mobile → 1 card
+
+Content sourced from src/data/cards.json
+
+✅ Image Upload + Firestore
+
+Upload page for files
+
+Uploads sent to Firebase Storage
+
+Metadata stored as a Firestore document
+
+File path + title stored for retrieval
+
+Document read/update supported via service functions
+
+🛠 Tech Stack
+Layer	Technology
+UI	React 18, Material UI
+Routing	react-router-dom v6
+Auth	Firebase Authentication
+DB	Firestore
+File Upload	Firebase Storage
+Carousel	react-slick + slick-carousel
+State/Logic	Hooks + Context/services
+Design Tokens	global.css + MUI sx props
+
+# Project structure
+src
+ ┣ components
+ ┃ ┣ common
+ ┃ ┃ ┣ header
+ ┃ ┃ ┃ ┣ Header.js
+ ┃ ┃ ┃ ┗ Header.css
+ ┃ ┃ ┣ footer
+ ┃ ┃ ┃ ┣ Footer.js
+ ┃ ┃ ┃ ┗ Footer.css
+ ┃ ┃ ┗ carousel
+ ┃ ┃   ┣ Carousel.js
+ ┃ ┃   ┣ Carousel.css
+ ┃ ┃   ┗ CarouselCard.js
+ ┃ ┣ home
+ ┃ ┃ ┣ HeroSection.js
+ ┃ ┃ ┗ HeroSection.css
+ ┣ config
+ ┃ ┗ firebase.js
+ ┣ data
+ ┃ ┗ cards.json
+ ┣ hooks
+ ┃ ┗ useAuth.js
+ ┣ pages
+ ┃ ┣ Home.js
+ ┃ ┣ About.js
+ ┃ ┣ Events.js
+ ┃ ┣ Login.js
+ ┃ ┣ Profile.js
+ ┃ ┣ Payment.js
+ ┃ ┗ Upload.js
+ ┣ services
+ ┃ ┣ authService.js
+ ┃ ┗ dataService.js
+ ┣ styles
+ ┃ ┗ global.css
+ ┣ utils
+ ┃ ┗ ProtectedRoute.js
+ ┣ App.js
+ ┣ index.js
+ ┗ ...
+
+## =============================
+
 ## Available Scripts
 
 In the project directory, you can run:
