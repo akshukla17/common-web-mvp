@@ -1,12 +1,13 @@
 import React from "react";
-import { Avatar, Card, CardContent, Typography, Stack } from "@mui/material";
+import { Avatar, Card, CardActions, CardContent, Typography, Stack } from "@mui/material";
+import Button from '@mui/material/Button';
 
 export default function BusinessCard({ data }) {
     const colors = ["#f3f8ff", "#ffe9f3", "#fff6e5", "#e9ffee", "#ececff"];
     const randomBg = colors[Math.floor(Math.random() * colors.length)];
 
     return (
-        <Card sx={{ background: randomBg, borderRadius: 2, width: '95%' }}>
+        <Card sx={{ background: randomBg, borderRadius: 2 }}>
             <CardContent>
                 <Stack direction="row" spacing={2} alignItems="center">
                     {data.img && (
@@ -32,6 +33,9 @@ export default function BusinessCard({ data }) {
                     {JSON.stringify(data.description)}
                 </Typography>
             </CardContent>
+            <CardActions>
+                <Button size="small">Details</Button>
+            </CardActions>
         </Card>
     );
 }

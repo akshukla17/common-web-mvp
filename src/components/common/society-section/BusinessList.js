@@ -10,11 +10,6 @@ export default function BusinessList() {
     }, []);
 
     return (
-        // <div>
-        //     {businesses.map((item, idx) => (
-        //         <BusinessCard key={idx} data={item} />
-        //     ))}
-        // </div>
         <>
             {businesses.map((item, idx) => (
                 <div key={idx}>   {/* ✅ This wrapper enables flex/grid */}

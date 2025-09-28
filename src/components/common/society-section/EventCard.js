@@ -1,12 +1,14 @@
 import React from "react";
-import { Avatar, Card, CardContent, Typography, Stack } from "@mui/material";
+import { Avatar, Card, CardActions, CardContent, Typography, Stack, } from "@mui/material";
+import Button from '@mui/material/Button';
+import { Link } from "react-router-dom";
 
 export default function EventCard({ data }) {
     const colors = ["#f8e8ff", "#e3f9e5", "#e8f0ff", "#fff4e6", "#fce8e6"];
     const randomBg = colors[Math.floor(Math.random() * colors.length)];
 
     return (
-        <Card sx={{ background: randomBg, borderRadius: 2, width: '95%', display: "flex" }}>
+        <Card sx={{ background: randomBg, borderRadius: 2 }}>
             <CardContent>
                 <Stack direction="row" spacing={2} alignItems="center">
                     {data.img && (
@@ -25,6 +27,11 @@ export default function EventCard({ data }) {
                     {data.description}
                 </Typography>
             </CardContent>
+            <CardActions>
+                <Link to="/events">
+                    <Button size="small" >Details</Button>
+                </Link>
+            </CardActions>
         </Card>
     );
 }

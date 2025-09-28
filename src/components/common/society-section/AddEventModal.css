@@ -1,0 +1,83 @@
+/* Modal Base */
+.add-event-modal .MuiDialog-paper {
+  border-radius: 12px;
+  padding: 8px;
+}
+
+/* Title */
+.add-event-modal .MuiDialogTitle-root {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+/* Content spacing */
+.add-event-modal .MuiDialogContent-root {
+  padding-top: 10px !important;
+}
+
+/* Field spacing */
+.add-event-modal .MuiTextField-root {
+  width: 100%;
+}
+
+/* Button section */
+.add-event-modal .MuiDialogActions-root {
+  padding: 12px 24px;
+  justify-content: flex-end;
+}
+
+/* Save Button */
+.add-event-save-btn {
+  background-color: #1976d2 !important;
+  color: #fff !important;
+  text-transform: none;
+}
+
+.add-event-save-btn:hover {
+  background-color: #115293 !important;
+}
+
+/* Cancel Button */
+.add-event-cancel-btn {
+  color: #555 !important;
+  text-transform: none;
+}
+
+.add-event-cancel-btn:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Upload Button */
+.add-event-upload-btn {
+  border-color: #666 !important;
+  text-transform: none !important;
+}
+
+.add-event-upload-btn:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .add-event-modal .MuiDialog-paper {
+    margin: 12px;
+    width: 100% !important;
+  }
+}
+
+.image-preview-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.image-preview {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
