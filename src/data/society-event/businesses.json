@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Daily Essentials Store",
+    "startDate": "2024-12-20",
+    "description": "Groceries and home supplies.",
+    "img": "/images/shop1.jpg",
+    "owner": {
+      "name": "Ajay",
+      "flat": "TA-1204"
+    }
+  },
+  {
+    "title": "Home Baking Service",
+    "startDate": "2024-11-05",
+    "description": "Cakes and sweets on order.",
+    "img": "/images/cards/home-cake.jpg",
+    "owner": {
+      "name": "Ajay",
+      "flat": "TA-1204"
+    }
+  },
+  {
+    "title": "Weekend Food Celebration",
+    "startDate": "2025-01-05",
+    "description": "Enjoy a delighfull Dinner in  <b>Bihari</b> Style.",
+    "img": "",
+    "owner": {
+      "name": "Prabhu",
+      "flat": "TB-1209"
+    }
+  },
+  {
+    "title": "Bengali Snacks",
+    "startDate": "2025-09-11",
+    "description": "Bengali dishes are served. 😍 Chenna Poda, Sondesh 😋, ",
+    "img": "",
+    "owner": {
+      "name": "Rima Sen",
+      "flat": "TB-1001"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Ganesh Chaturthi Celebration",
+    "startDate": "2025-09-10",
+    "description": "Cultural fest with prasad and music.",
+    "img": "/images/event1.jpg"
+  },
+  {
+    "title": "Annual General Meeting",
+    "startDate": "2025-05-01",
+    "description": "Residents meeting for society planning.",
+    "img": ""
+  },
+  {
+    "title": "Kannada Rajyotasava",
+    "startDate": "2025-11-01",
+    "description": "Residents meeting for society planning.",
+    "img": ""
+  },
+  {
+    "title": "Deepawali Festival",
+    "startDate": "2025-10-22",
+    "description": "Happy Deepawali.......",
+    "img": ""
+  },
+  {
+    "title": "Cricket Season",
+    "startDate": "2025-12-25",
+    "description": "Candeur Sunsine Cricket League🏏🏏..",
+    "img": ""
+  },
+  {
+    "title": "CS Batminton League",
+    "startDate": "2025-12-25",
+    "description": "Candeur Sunsine Batminton League🏸🎾..",
+    "img": ""
+  }
+]

@@ -3,6 +3,7 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## ==============Project Information========================
+
 name: common-web-mvp
 
 A fully responsive, modular React web application built with Material UI, Firebase, React Router, and reusable components.
@@ -27,7 +28,9 @@ Global Footer
 
 Hero section on the Home page
 
-Carousel (with dynamic cards from JSON)
+## Carousel (with dynamic cards from JSON) -----Yet to fixed
+
+## Sub-header section added in home page (event & Business)--
 
 ✅ Routing (react-router-dom v6)
 
@@ -102,57 +105,71 @@ File path + title stored for retrieval
 Document read/update supported via service functions
 
 🛠 Tech Stack
-Layer	Technology
-UI	React 18, Material UI
-Routing	react-router-dom v6
-Auth	Firebase Authentication
-DB	Firestore
-File Upload	Firebase Storage
-Carousel	react-slick + slick-carousel
-State/Logic	Hooks + Context/services
-Design Tokens	global.css + MUI sx props
+Layer Technology
+UI React 18, Material UI
+Routing react-router-dom v6
+Auth Firebase Authentication
+DB Firestore
+File Upload Firebase Storage
+Carousel react-slick + slick-carousel
+State/Logic Hooks + Context/services
+Design Tokens global.css + MUI sx props
 
 # Project structure
+
 src
- ┣ components
- ┃ ┣ common
- ┃ ┃ ┣ header
- ┃ ┃ ┃ ┣ Header.js
- ┃ ┃ ┃ ┗ Header.css
- ┃ ┃ ┣ footer
- ┃ ┃ ┃ ┣ Footer.js
- ┃ ┃ ┃ ┗ Footer.css
- ┃ ┃ ┗ carousel
- ┃ ┃   ┣ Carousel.js
- ┃ ┃   ┣ Carousel.css
- ┃ ┃   ┗ CarouselCard.js
- ┃ ┣ home
- ┃ ┃ ┣ HeroSection.js
- ┃ ┃ ┗ HeroSection.css
- ┣ config
- ┃ ┗ firebase.js
- ┣ data
- ┃ ┗ cards.json
- ┣ hooks
- ┃ ┗ useAuth.js
- ┣ pages
- ┃ ┣ Home.js
- ┃ ┣ About.js
- ┃ ┣ Events.js
- ┃ ┣ Login.js
- ┃ ┣ Profile.js
- ┃ ┣ Payment.js
- ┃ ┗ Upload.js
- ┣ services
- ┃ ┣ authService.js
- ┃ ┗ dataService.js
- ┣ styles
- ┃ ┗ global.css
- ┣ utils
- ┃ ┗ ProtectedRoute.js
- ┣ App.js
- ┣ index.js
- ┗ ...
+┣ components
+┃ ┣ common
+┃ ┃ ┣ header
+┃ ┃ ┃ ┣ Header.js
+┃ ┃ ┃ ┗ Header.css
+┃ ┃ ┣ footer
+┃ ┃ ┃ ┣ Footer.js
+┃ ┃ ┃ ┗ Footer.css
+┃ ┃ ┗ carousel
+┃ ┃ ┣ Carousel.js
+┃ ┃ ┣ Carousel.css
+┃ ┃ ┗ CarouselCard.js
+┃ ┣ home
+┃ ┃ ┣ HeroSection.js
+┃ ┃ ┗ HeroSection.css
+┣ config
+┃ ┗ firebase.js
+┣ data
+┃ ┗ cards.json
+┣ hooks
+┃ ┗ useAuth.js
+┣ pages
+┃ ┣ Home.js
+┃ ┣ About.js
+┃ ┣ Events.js
+┃ ┣ Login.js
+┃ ┣ Profile.js
+┃ ┣ Payment.js
+┃ ┗ Upload.js
+┣ services
+┃ ┣ authService.js
+┃ ┗ dataService.js
+┣ styles
+┃ ┗ global.css
+┣ utils
+┃ ┗ ProtectedRoute.js
+┣ App.js
+┣ index.js
+┗ ...
+
+# feature - display socienty events and businesses
+
+src
+┗ components
+┗ common
+┗ society-section
+┣ SocietySection.js ✅ main switch component
+┣ SocietySection.css ✅ styles (responsive)
+┣ EventList.js ✅ loads & renders event cards
+┣ EventCard.js ✅ single event card
+┣ BusinessList.js ✅ loads & renders business cards
+┣ BusinessCard.js ✅ single business card
 
 ## =============================
 
