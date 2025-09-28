@@ -1,0 +1,48 @@
+/* src/styles/SocietyList.css */
+
+.societyList-container {
+  margin-top: 32px;
+  position: relative;
+  min-height: 60vh;
+  padding-top: 0; /* Remove padding that was for fixed button */
+}
+
+/* Container to place the button aligned right below the header */
+.addSocietyButton-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px; /* spacing below button */
+}
+
+/* Make button smaller and right aligned on mobile */
+@media (max-width: 600px) {
+  .addSocietyButton-topRight {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* Grid item for responsive card width */
+.grid-item {
+  width: 100%;
+}
+
+/* Desktop: 4 cards in a row */
+@media (min-width: 1200px) {
+  .grid-item {
+    flex: 0 0 25%; /* 25% width */
+    max-width: 25%;
+  }
+}
+
+/* Tablet: 2 cards in a row */
+@media (min-width: 600px) and (max-width: 1199px) {
+  .grid-item {
+    flex: 0 0 50%; /* 50% width */
+    max-width: 50%;
+  }
+}
+
+/* Mobile: 1 card per row (default width 100%) */
+/* No extra styles needed here */

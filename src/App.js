@@ -11,6 +11,8 @@ import Payment from "./pages/Payment";
 import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import "./App.css";
+import SocietyList from "./pages/SocietyList";
+import AddSociety from "./pages/AddSociety";
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
           <Route path="/payment" element={<Payment />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/society-list" element={<SocietyList />} />
+          <Route path="/add-society" element={<AddSociety />} />
         </Routes>
       </main>
 
